@@ -1,0 +1,38 @@
+package Assignments;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+public class Assignment1 {
+    WebDriver driver;
+    @BeforeTest
+	public void testSetup() {
+		driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://testpages.herokuapp.com/apps/button-calculator/");
+		JavascriptExecutor jse = (JavascriptExecutor) driver;
+		jse.executeScript("window.scrollBy(0,500)");
+	}
+	@Test
+	public void testCalc()  { 
+		driver.findElement(By.id("button04")).click();
+		driver.findElement(By.id("buttonplus")).click();
+		driver.findElement(By.id("button06")).click();
+		driver.findElement(By.id("buttonequals")).click();
+		 WebElement result = driver.findElement(By.id("calculated-display"));
+	     String actualResult = result.getAttribute("value");
+	     Assert.assertEquals(actualResult, "10", "Result mismatch");		
+	}
+
+    @AfterTest
+    public void tearDown() {
+       driver.quit();   
+    }        
+}
